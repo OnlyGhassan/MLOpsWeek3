@@ -23,7 +23,7 @@ def load_data():
 def main(use_mlflow=True):
     X_train, X_test, y_train, y_test = load_data()
     
-    model = RandomForestClassifier(n_estimators=100, max_depth=2, random_state=42)
+    model = RandomForestClassifier(n_estimators=10, max_depth=1, random_state=42)
 
     if use_mlflow:
 
@@ -33,8 +33,8 @@ def main(use_mlflow=True):
         
         with mlflow.start_run():
             mlflow.log_param("model", "RandomForestClassifier")
-            mlflow.log_param("n_estimators", 100)
-            mlflow.log_param("max_depth", 2)
+            mlflow.log_param("n_estimators", 10)
+            mlflow.log_param("max_depth", 1)
             model.fit(X_train, y_train)
             preds = model.predict(X_test)
             acc = accuracy_score(y_test, preds)
